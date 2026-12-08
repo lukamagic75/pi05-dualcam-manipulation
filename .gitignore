@@ -1,0 +1,33 @@
+# Python caches & artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+.venv/
+
+# Large binary data, weights, checkpoints, and rollout logs
+*.npz
+*.npy
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.tar.gz
+*.zip
+*.log
+*.jsonl
+*.mp4
+*.mkv
+data/
+runs/
+checkpoints/
+assets/mujoco_workcell/
+tmp/
+workspace/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

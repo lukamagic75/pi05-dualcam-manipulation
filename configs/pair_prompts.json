@@ -1,0 +1,15 @@
+{
+  "default": "complete eight-stage uav and tray assembly workflow",
+  "pair_1": "pick uav from agv and place onto curving station",
+  "pair_2": "pick tray from agv and place onto conveyor",
+  "pair_3": "pick uav from curving station and place onto assembly station",
+  "pair_4": "pick uav from assembly station and place into tray on conveyor",
+  "step_1": "pick uav from agv and place onto curving station",
+  "step_2": "pick uav from agv and place onto curving station",
+  "step_3": "pick tray from agv and place onto conveyor",
+  "step_4": "pick tray from agv and place onto conveyor",
+  "step_5": "pick uav from curving station and place onto assembly station",
+  "step_6": "pick uav from curving station and place onto assembly station",
+  "step_7": "pick uav from assembly station and place into tray on conveyor",
+  "step_8": "pick uav from assembly station and place into tray on conveyor"
+}

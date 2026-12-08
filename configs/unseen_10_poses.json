@@ -1,0 +1,227 @@
+{
+  "split": "validation",
+  "scope": "131 development comparison only",
+  "source_sha256": "9c3a46a20a77a4b2ad985135d3ba8d6f7b4a94e1e3eb9b841bf38d6d70ee6392",
+  "scene_sha256": "73402630e04db5ea35ecd44fe7b5941971f9a2ed1555470f6203bef4913e76bc",
+  "training_manifest_sha256": "27b3abffdfd413b24539f8f74e3417bd3ca054fd2d93e109e9b872cfe387584b",
+  "training_statistics_sha256": "4fd0ec831ee5b1e13abfc67f34cbbd1eb2411b427d63c4973a277958b3a7a361",
+  "older_048_manifest_sha256": "ffc06f37b0ec877617c198c7d56d88cd3f8e2b7b5980a06a8bcb92c2fc2693ac",
+  "recovery_manifest_sha256": "78eeb52144f062f77da6b90fd1d3ecbac4aa9796823c66a600c5cea452b74d25",
+  "locked_training_initial_qpos_sha256": [
+    "2e5cec1327f71ad5b5e927c9cad7d9d043731b7180efd1515ead3c02282dc3bc",
+    "302e730ee9d1604dc70e159c414046b8fefdcc43ee1abe1f045484aadc7ec0ee",
+    "3c7958befe7ddb4eeb8cfe504fa80fabc891bcf824feb0a1d034657b3dab21ad",
+    "45b8461d13fe4f41ab6f04402f1e600cb97dde5e5e1cc166690ee9bf75fac1df",
+    "47dbb33f2d034eee3846ae28060504e7777c03312b6e857f1c8db6b0c8c4a5b7",
+    "4bf481ba37dcae7f75a4183a54f6dcf3a7fcfbfcf7df1ea86be36c80799af69c",
+    "629686bfd5dfcd70834087d06f657fa515df5fe1cc9371a23c064b52b4d1487c",
+    "8470941a90d037de0d2ea66a9b0cae14687c06b5e6d2a5b680646032d488487d",
+    "bf1d82415de6af51297b865a641ed632140af55471b5d768db6751aa2f708d79",
+    "ffdad51afba03545e87f67e7a32a9b70d3d1390b6740efdacbd60ff1e425e190"
+  ],
+  "cases": {
+    "dev_131_001": {
+      "group": "dev_131_perturbed_pose_001",
+      "offset_xy_mm": [
+        0.23,
+        -0.13
+      ],
+      "yaw_deg": 0.1,
+      "initial_qpos_sha256": "bbca41a0cf66dc4de034309fa55cb8185a9ed6564ca7911c3b0ff701f1e5190e",
+      "uav_initial_xyz_m": [
+        0.347841826172,
+        0.08471915161129999,
+        0.3511066697668648
+      ],
+      "uav_initial_quaternion_wxyz": [
+        0.9999996192282494,
+        0.0,
+        0.0,
+        0.0008726645152351496
+      ]
+    },
+    "dev_131_002": {
+      "group": "dev_131_perturbed_pose_001",
+      "offset_xy_mm": [
+        -0.21,
+        0.11
+      ],
+      "yaw_deg": -0.08,
+      "initial_qpos_sha256": "66447b0be6d6796fe64d15c43f3d3e454b551f2296dc8b61fb4693a093b949bb",
+      "uav_initial_xyz_m": [
+        0.347401826172,
+        0.0849591516113,
+        0.3511066697668648
+      ],
+      "uav_initial_quaternion_wxyz": [
+        0.9999997563060741,
+        0.0,
+        0.0,
+        -0.0006981316440875792
+      ]
+    },
+    "dev_131_003": {
+      "group": "dev_131_perturbed_pose_003",
+      "offset_xy_mm": [
+        0.45,
+        0.85
+      ],
+      "yaw_deg": 0.25,
+      "initial_qpos_sha256": "6eec59da65f23ce6430fa997580c6da0c84330a8c5f84cd466d14dc1a41cbaeb",
+      "uav_initial_xyz_m": [
+        0.348061826172,
+        0.0856991516113,
+        0.3511066697668648
+      ],
+      "uav_initial_quaternion_wxyz": [
+        0.9999976201773518,
+        0.0,
+        0.0,
+        0.0021816598343367697
+      ]
+    },
+    "dev_131_004": {
+      "group": "dev_131_perturbed_pose_004",
+      "offset_xy_mm": [
+        -0.45,
+        -0.85
+      ],
+      "yaw_deg": -0.25,
+      "initial_qpos_sha256": "814f1543b54669a16d23a7594adcb3a9c912239c0d35945377f30319e714fa86",
+      "uav_initial_xyz_m": [
+        0.347161826172,
+        0.08399915161129999,
+        0.3511066697668648
+      ],
+      "uav_initial_quaternion_wxyz": [
+        0.9999976201773518,
+        0.0,
+        0.0,
+        -0.0021816598343367697
+      ]
+    },
+    "dev_131_005": {
+      "group": "dev_131_perturbed_pose_005",
+      "offset_xy_mm": [
+        0.55,
+        -1.2
+      ],
+      "yaw_deg": 0.35,
+      "initial_qpos_sha256": "67a709faf841339be1459ea6eb145d1dfcd16302233489eb56ee2b2cc89140f9",
+      "uav_initial_xyz_m": [
+        0.348161826172,
+        0.08364915161129999,
+        0.3511066697668648
+      ],
+      "uav_initial_quaternion_wxyz": [
+        0.9999953355493857,
+        0.0,
+        0.0,
+        0.0030543214420707073
+      ]
+    },
+    "dev_131_006": {
+      "group": "dev_131_perturbed_pose_006",
+      "offset_xy_mm": [
+        -0.55,
+        1.2
+      ],
+      "yaw_deg": -0.35,
+      "initial_qpos_sha256": "681ef391131293af1a15c4f8e51f59f87c8f0ecf296e1c8b8f5b0806e2562009",
+      "uav_initial_xyz_m": [
+        0.347061826172,
+        0.0860491516113,
+        0.3511066697668648
+      ],
+      "uav_initial_quaternion_wxyz": [
+        0.9999953355493857,
+        0.0,
+        0.0,
+        -0.0030543214420707073
+      ]
+    },
+    "dev_131_007": {
+      "group": "dev_131_perturbed_pose_007",
+      "offset_xy_mm": [
+        0.0,
+        1.45
+      ],
+      "yaw_deg": 0.4,
+      "initial_qpos_sha256": "1f558145b4d54b0f65998bd411a11f9f3a545f57a3850be8344338101082aefc",
+      "uav_initial_xyz_m": [
+        0.347611826172,
+        0.0862991516113,
+        0.3511066697668648
+      ],
+      "uav_initial_quaternion_wxyz": [
+        0.9999939076577904,
+        0.0,
+        0.0,
+        0.003490651415223732
+      ]
+    },
+    "dev_131_008": {
+      "group": "dev_131_perturbed_pose_008",
+      "offset_xy_mm": [
+        0.0,
+        -1.45
+      ],
+      "yaw_deg": -0.4,
+      "initial_qpos_sha256": "3ebb33adfe65ab7db8b2e680f67c65362e64ebdb1bae19c8af5d02bb6f98d53a",
+      "uav_initial_xyz_m": [
+        0.347611826172,
+        0.08339915161129999,
+        0.3511066697668648
+      ],
+      "uav_initial_quaternion_wxyz": [
+        0.9999939076577904,
+        0.0,
+        0.0,
+        -0.003490651415223732
+      ]
+    },
+    "dev_131_009": {
+      "group": "dev_131_perturbed_pose_009",
+      "offset_xy_mm": [
+        0.6,
+        0.35
+      ],
+      "yaw_deg": -0.18,
+      "initial_qpos_sha256": "ae0fdb08f43b1d454cde1aab9441a5752f4f2a67bece9c665d4a14b0f5885a44",
+      "uav_initial_xyz_m": [
+        0.34821182617199997,
+        0.0851991516113,
+        0.3511066697668648
+      ],
+      "uav_initial_quaternion_wxyz": [
+        0.9999987662997035,
+        0.0,
+        0.0,
+        -0.0015707956808308787
+      ]
+    },
+    "dev_131_010": {
+      "group": "dev_131_perturbed_pose_010",
+      "offset_xy_mm": [
+        -0.6,
+        -0.35
+      ],
+      "yaw_deg": 0.18,
+      "initial_qpos_sha256": "76aa7d7650e31cd00b3141eff160a99d8178ab0ad1b4cdc686058b8f2fc4a37d",
+      "uav_initial_xyz_m": [
+        0.347011826172,
+        0.08449915161129999,
+        0.3511066697668648
+      ],
+      "uav_initial_quaternion_wxyz": [
+        0.9999987662997035,
+        0.0,
+        0.0,
+        0.0015707956808308787
+      ]
+    }
+  },
+  "may_use_for_training": false,
+  "may_use_for_normalization": false,
+  "may_use_for_model_selection": true
+}
