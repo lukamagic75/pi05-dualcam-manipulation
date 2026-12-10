@@ -1,0 +1,20 @@
+{
+  "object_settle": 0.0,
+  "pick_open_source": 0.0,
+  "pick_preshape": 0.0,
+  "pick_pregrasp": 3.0,
+  "pick_descend": 3.0,
+  "pick_close": 3.0,
+  "pick_close_force": 1.2,
+  "pick_lift": 4.0,
+  "transport": 3.5,
+  "place_approach": 3.0,
+  "place_lower": 3.5,
+  "release": 4.5,
+  "place_open_clear": 1.0,
+  "place_clear": 3.0,
+  "place_retreat": 2.5,
+  "recenter_pos1": 1.5,
+  "recenter_pos2": 2.5,
+  "final_settle": 0.5
+}
