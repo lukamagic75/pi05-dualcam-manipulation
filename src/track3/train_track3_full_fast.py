@@ -261,8 +261,8 @@ def make_trimmed_schedule(
             if ph == "final_settle":
                 keep = True
             else:
-                startup_idle = ph in {"object_settle", "pick_open_source", "pick_preshape"}
-                long_horizon_phase = not startup_idle
+                # Keep HORIZON=50 only for transport/place_approach; place_lower and all other phases strictly match --commit 8.
+                long_horizon_phase = ph in {"transport", "place_approach"}
                 eff_horizon = max(horizon_slots, HORIZON) if long_horizon_phase else horizon_slots
                 end = min(int(stop_arr[row]), row + eff_horizon + 1)
                 if end <= row + 1:
@@ -773,6 +773,7 @@ def _configuration(args: argparse.Namespace, dataset: Track3Dataset) -> dict[str
         "total_steps": args.total_steps,
         "warmup_steps": args.warmup_steps,
         "save_steps": args.save_steps,
+        "save_at_steps": [int(x) for x in args.save_at_steps.split(",") if x.strip()],
         "micro_batch_size": args.micro_batch_size,
         "grad_accum": args.grad_accum,
         "global_batch_size": WORLD_SIZE * args.micro_batch_size * args.grad_accum,
@@ -1037,7 +1038,11 @@ def _fsdp_training(args: argparse.Namespace, dataset: Track3Dataset, config: dic
                     LOGGER.info("step=%d loss=%.6g grad_norm=%.4f lr=%.6g seconds=%.2f",
                                 completed, row["global_loss"], row["grad_norm"], used_lr, elapsed)
 
-                if args.save_steps > 0 and completed % args.save_steps == 0 and completed < args.total_steps:
+                save_at_set = set(config.get("save_at_steps", []))
+                if (
+                    ((args.save_steps > 0 and completed % args.save_steps == 0) or (completed in save_at_set))
+                    and completed < args.total_steps
+                ):
                     if rank == 0:
                         metrics.flush()
                     dist.barrier()
@@ -1111,6 +1116,7 @@ def main(argv: Iterable[str] | None = None) -> None:
     parser.add_argument("--lr", type=float, default=2.5e-5)
     parser.add_argument("--grad-clip", type=float, default=1.0)
     parser.add_argument("--ema-decay", type=float, default=0.995)
+    parser.add_argument("--save-at-steps", type=str, default="", help="Optional comma-separated explicit export steps (e.g. 1000,1250)")
     parser.add_argument("--seed", type=int, default=RANDOM_SEED)
     args = parser.parse_args(argv)
 
@@ -1190,8 +1196,12 @@ def main(argv: Iterable[str] | None = None) -> None:
             LOGGER.info("CPU trim stats (horizon=%d): kept=%d/%d (%.1f%%); sched_phases=%s; per-phase=%s",
                         args.trim_horizon_slots, total_kept, total_orig,
                         100.0 * total_kept / max(total_orig, 1), sched_phases, trim_stats)
-            LOGGER.info("CPU schedule distribution (total=%d): by_pair=%s; pair3_phases=%s",
-                        len(schedule), pair_totals, dict(sorted(p3_dist.items())))
+            fs_by_pair = {
+                p: f"{sum(1 for ref in schedule if (ref.source_step - 1) // 2 + 1 == p and ref.phase == 'final_settle')}/{pair_totals[p]} ({100.0 * sum(1 for ref in schedule if (ref.source_step - 1) // 2 + 1 == p and ref.phase == 'final_settle') / max(pair_totals[p], 1):.2f}%)"
+                for p in pair_totals
+            }
+            LOGGER.info("CPU schedule distribution (total=%d): by_pair=%s; final_settle_by_pair=%s; pair3_phases=%s",
+                        len(schedule), pair_totals, fs_by_pair, dict(sorted(p3_dist.items())))
         else:
             schedule = make_balanced_schedule(dataset, max(128, global_batch),
                                               seed=args.seed, phase_weights=config["phase_weights"])

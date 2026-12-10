@@ -125,8 +125,8 @@ def test_transport_horizon50_trim_and_pair_weights() -> None:
     assert pair_counts == {1: 40, 2: 60, 3: 100, 4: 100}
 
 
-def test_active_phase_horizon50_transition_and_final_settle_cap() -> None:
-    """Verify pick_close_force -> pick_lift transitions are preserved and final_settle_cap applies."""
+def test_pick_close_force_strict_horizon8_trim_and_final_settle_cap() -> None:
+    """Verify pick_close_force trims static commit-8 plateaus while keeping 8-slot transitions and capping final_settle."""
     from types import SimpleNamespace
 
     state = np.zeros((130, 20), dtype=np.float32)
@@ -142,10 +142,20 @@ def test_active_phase_horizon50_transition_and_final_settle_cap() -> None:
     sched, stats = make_trimmed_schedule(
         ds, 200, seed=11, horizon_slots=8, final_settle_cap=0.04,  # type: ignore[arg-type]
     )
-    # Rows 20..69 of pick_close_force can see pick_lift motion within HORIZON=50 slots -> >=50 kept
-    assert stats["pick_close_force"][1] >= 50
+    # Only rows 62..69 (within horizon_slots=8 of pick_lift onset) move >= 0.15 deg; earlier static rows are trimmed.
+    assert stats["pick_close_force"][1] == 8
     settle_count = sum(1 for r in sched if r.phase == "final_settle")
     assert settle_count == 8  # 4% of 200
+
+    # Verify place_lower also trims commit-8 static plateaus strictly under horizon_slots=8.
+    pl_state = np.zeros((40, 20), dtype=np.float32)
+    pl_state[20:, 0] = (np.arange(20, dtype=np.float32) + 1.0) * np.deg2rad(0.2)
+    pl_ep = SimpleNamespace(
+        state=pl_state, stop=np.full(40, 40, dtype=np.int64),
+        phases=np.array(["place_lower"] * 40), steps=np.full(40, 4, dtype=np.int64), rows=np.arange(40),
+    )
+    _, pl_stats = make_trimmed_schedule(SimpleNamespace(episodes=["ep0"], _episodes={"ep0": pl_ep}), 64, seed=3, horizon_slots=8)  # type: ignore[arg-type]
+    assert pl_stats["place_lower"][1] == 27  # rows 12..38 move >= 0.15 deg within 8 slots; static rows 0..11 & last row trimmed
 
 
 def test_wrist_aug_zero_spatial_shift_and_oversample_cap() -> None:
